@@ -200,3 +200,20 @@ a {
   font-size: 0.8rem;
   margin-right: 0.5rem;            /* Jarak antara panah dan teks */
 }
+
+.changing-text {
+  display: inline-block;
+  font-weight: bold;
+  color: #3b82f6; /* Ubah warna sesuai tema Synkosan, misal biru */
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(-5px); /* Efek sedikit bergeser ke atas saat hilang */
+}

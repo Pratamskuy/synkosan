@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-// 1. Array berisi teks baris demi baris untuk animasi efek boot komputer jadul (CRT)
+// 1. Array untuk animasi boot komputer jadul
 const bootLines = [
   'SYNKOSAN BOOT SEQUENCE',
   'INITIALIZING WEB DEVELOPMENT ENGINE',
@@ -10,69 +10,90 @@ const bootLines = [
   'SYSTEM READY'
 ]
 
+// 2. Daftar kata yang akan berganti secara berkala di bagian Hero
+const words = ['NEEDS', 'GOALS', 'PASSION', 'VIBES']
+
 function App() {
-  // State untuk melacak berapa banyak baris teks boot yang sudah ditampilkan
+  // --- STATE ANIMASI BOOT SCREEN ---
   const [lineCount, setLineCount] = useState(0)
-  // State untuk mengatur kapan layar boot harus menghilang (fade out)
   const [bootVisible, setBootVisible] = useState(true)
 
-  // 2. Lifecycle Effect untuk mengatur timer animasi ngetik/baris teks boot
+  // --- STATE ANIMASI TEKS BERGANTI (HERO) ---
+  const [currentWordIndex, setCurrentWordIndex] = useState(0)
+  const [fade, setFade] = useState(true)
+
+  // --- EFFECT 1: Mengatur Timer Layar Boot ---
   useEffect(() => {
-    // Jika baris teks belum muncul semua, cetak baris berikutnya setiap 500ms (0.5 detik)
     if (lineCount < bootLines.length) {
       const lineTimer = window.setTimeout(() => setLineCount((count) => count + 1), 500)
-      return () => window.clearTimeout(lineTimer) // Cleanup timer jika komponen unmount
+      return () => window.clearTimeout(lineTimer)
     }
 
-    // Jika semua baris sudah muncul, tunggu 1200ms (1.2 detik) lalu sembunyikan layar boot
     const hideTimer = window.setTimeout(() => setBootVisible(false), 1200)
-    return () => window.clearTimeout(hideTimer) // Cleanup timer
+    return () => window.clearTimeout(hideTimer)
   }, [lineCount])
 
+  // --- EFFECT 2: Mengatur Pergantian Kata Berkala ---
+  useEffect(() => {
+    const wordId = setInterval(() => {
+      setFade(false) // Mulai efek memudar keluar (fade out)
+      
+      setTimeout(() => {
+        setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length)
+        setFade(true) // Mulai efek muncul kembali (fade in)
+      }, 300) // Durasi transisi keluar (300ms)
+
+    }, 3000) // Ganti kata setiap 3 detik
+
+    return () => clearInterval(wordId)
+  }, [])
+
   return (
-    // `.app-shell`: Pembungkus utama seluruh aplikasi (Root Layout)
+    // `.app-shell`: Pembungkus utama seluruh aplikasi
     <div className="app-shell">
       
-      {/* 3. LAYAR BOOT SCREEN (Hanya muncul di awal sebelum masuk ke web utama) */}
-      {/* Menggunakan dynamic class: jika bootVisible false, tambahkan class 'boot-screen-hidden' */}
+      {/* 3. LAYAR BOOT SCREEN */}
       <div className={`boot-screen ${bootVisible ? '' : 'boot-screen-hidden'}`}>
         <div className="boot-status">
           <span className="boot-brand">SYNKOSAN</span>
           <div className="boot-messages">
-            {/* Memotong array bootLines sesuai jumlah lineCount yang sedang aktif */}
             {bootLines.slice(0, lineCount).map((line, index) => (
               <p key={index}>{line}</p>
             ))}
-            {/* Kursor kotak berkedip khas terminal/command line, hilang jika teks selesai */}
             {lineCount < bootLines.length && <p className="boot-cursor">▉</p>}
           </div>
         </div>
       </div>
 
-      {/* 4. KONTEN UTAMA WEBSITE (Muncul di balik/setelah boot screen) */}
+      {/* 4. KONTEN UTAMA WEBSITE */}
       <main className="page-grid">
         
-        {/* HERO SECTION: Bagian paling atas website */}
-        {/* Menggunakan tag <header> dengan class 'hero-panel' */}
+        {/* HERO SECTION */}
         <header className="hero-panel">
           
           {/* SISI KIRI HERO: Teks Utama & Tombol Aksi */}
           <div className="hero-copy">
             <span className="eyebrow">synkosan at your service</span>
-            <h1>Synkosan builds and maintains websites that feel alive.</h1>
+            <h1>
+              Synkosan builds and maintains websites that match your{' '}
+              <span className={`changing-text ${fade ? 'fade-in' : 'fade-out'}`}>
+                {words[currentWordIndex]}
+              </span>
+            </h1>
             <p>
-              We craft resilient company profiles, business websites and digital
-              experiences with analog-digital polish, reliable maintenance, and
-              a voice that commands trust.
+              We create custom company profiles, portfolios, and branded microsites that launch quickly and stay secure with ongoing maintenance and performance tuning.
             </p>
             <div className="hero-actions">
-              <a href="#services" className="btn btn-primary">Request a quote</a>
-              <a href="#services" className="btn btn-secondary">Explore services</a>
+              <a href="https://wa.me/087762006122" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Get started
+              </a>
+              <a href="#services" className="btn btn-secondary">
+                Explore services
+              </a>
             </div>
           </div>
 
           {/* SISI KANAN HERO: Kartu Status Live */}
-          {/* PERBAIKAN: Di sini class 'hero-panel' dibuang agar tidak merusak layout grid */}
           <div className="hero-preview">
             <div className="hero-card">
               
@@ -82,7 +103,7 @@ function App() {
                 <strong>24/7 maintenance ready</strong>
               </div>
               
-              {/* Bagian Tengah Kartu: Info Angka (Grid 2 Kolom) */}
+              {/* Bagian Tengah Kartu: Info Angka */}
               <div className="hero-card-grid">
                 <div>
                   <p>Uptime</p>
@@ -105,7 +126,7 @@ function App() {
           </div>
         </header>
 
-        {/* SECTION 2: Layanan Kami (3 Kartu di bawah Hero) */}
+        {/* SECTION 2: Layanan Kami */}
         <section id="services" className="service-grid">
           <article className="service-card">
             <span className="card-tag">Development</span>
@@ -133,14 +154,12 @@ function App() {
           </article>
         </section>
 
-        {/* SECTION 3: Fitur Unggulan (Penjelasan Nilai Jual) */}
+        {/* SECTION 3: Fitur Unggulan */}
         <section className="feature-panel">
           <div>
-            <h2>Analog spirit. Digital reliability.</h2>
+            <h2>We build both style and trust</h2>
             <p>
-              Synkosan brings vintage tech atmosphere to modern websites, using a
-              clean development workflow with dependable maintenance and fast
-              iteration.
+             We always make sure to communicate clearly, be transparent about timelines, and provide practical updates so you know exactly what to expect at every stage of the project.
             </p>
           </div>
           <div className="feature-list">
@@ -159,13 +178,13 @@ function App() {
           </div>
         </section>
 
-        {/* SECTION 4: Call To Action (CTA / Ajakan Kontak) */}
+        {/* SECTION 4: Call To Action */}
         <section className="cta-panel">
           <div>
             <span className="eyebrow">Ready for your next website</span>
             <h2>Launch your company profile with Synkosan.</h2>
           </div>
-          <a href="mailto:hello@synkosan.com" className="btn btn-primary">Contact us</a>
+          <a href="https://wa.me/087762006122" target='_blank' className="btn btn-primary">Contact us</a>
         </section>
       </main>
     </div>
