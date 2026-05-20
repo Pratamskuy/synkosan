@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --crt-green-cassette: #33FF00;
+  --phosphor-amber-cassette: #FFB000;
+  --charcoal-cassette: #333333;
+  --deep-navy-cassette: #1B2838;
+  --scanline-gap: 4px;
+  --font-cassette: 'VT323', monospace;
+  --static-grey: #999999;
+  --off-white: #E8E0D0;
+  --panel: rgba(24, 36, 54, 0.92);
+  --panel-strong: rgba(7, 14, 25, 0.9);
+  --border-soft: rgba(51, 255, 0, 0.18);
+  --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.24);
+  font-family: var(--font-cassette);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--off-white);
+  background: radial-gradient(circle at top, rgba(51, 255, 0, 0.08), transparent 28%),
+    linear-gradient(180deg, #111924 0%, #0c111a 100%);
+  color-scheme: dark;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--deep-navy-cassette);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.08) 2px,
+    rgba(255, 255, 255, 0.08) 4px
+  );
+  opacity: 0.14;
+}
+
+body::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 24%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+p,
+button,
+a,
+span {
+  margin: 0;
+}
+
+h1,
+h2 {
+  color: var(--crt-green-cassette);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.96;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.25vw, 2rem);
+}
+
+p,
+span,
+button,
+a {
+  color: var(--off-white);
+}
+
+a {
+  text-decoration: none;
+}
+/* Pastikan kontainer utama membagi ruang dengan seimbang */
+.header.hero-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Membagi jajaran kiri dan kanan sama rata */
+  gap: 2rem;
+  align-items: center; /* Membuat kartu kanan sejajar vertikal dengan teks kiri */
+}
+
+/* Perbaikan pada Kartu Status (Kanan) */
+.hero-card {
+  background-color: #0d151d; /* Sesuaikan dengan warna gelap webmu */
+  border: 1px solid #1f2e3d;
+  border-radius: 12px;
+  padding: 1.5rem;
+  
+  /* Gunakan Flexbox vertikal agar konten di dalamnya menyebar rapi */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; 
+  
+  /* JANGAN gunakan height/max-height yang terlalu kecil/kaku */
+  height: auto; 
+  min-height: 350px; /* Atur batas minimum agar proporsional */
+  box-sizing: border-box;
+}
+
+/* Merapikan susunan teks di bagian atas kartu */
+.hero-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Merapikan grid Uptime & Deploys */
+.hero-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Merapikan list Web dev, Performance, Content updates di bagian bawah kartu */
+.hero-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto; /* Memaksa list ini berada di bagian paling bawah kartu dengan rapi */
+}
+
+/* Opsional: Berikan sedikit penanda/bullet pada list agar teksnya tidak polosan */
+.hero-card-list span::before {
+  content: "▶ ";
+  color: #ff9f1c; /* Warna orange/kuning sesuai tanda panah kecil di screenshotmu */
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+}
