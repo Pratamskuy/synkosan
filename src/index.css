@@ -1,51 +1,62 @@
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
+/* ==========================================================================
+   1. VARIABLES & GLOBAL STYLES (Pengaturan Palet Warna Retro & Tipografi)
+   ========================================================================== */
 :root {
-  --crt-green-cassette: #33FF00;
-  --phosphor-amber-cassette: #FFB000;
-  --charcoal-cassette: #333333;
-  --deep-navy-cassette: #1B2838;
-  --scanline-gap: 4px;
-  --font-cassette: 'VT323', monospace;
+  --crt-green-cassette: #33FF00;       /* Hijau Neon ala Monitor CRT */
+  --phosphor-amber-cassette: #FFB000;   /* Amber/Oranye Retro */
+  --charcoal-cassette: #333333;         /* Abu-abu Arang */
+  --deep-navy-cassette: #1B2838;       /* Biru Gelap Latar Belakang (Tema Steam/Tech) */
+  --scanline-gap: 4px;                  /* Jarak antar garis scanline monitor tabung */
+  --font-cassette: 'VT323', monospace;  /* Font Pixel / Terminal */
   --static-grey: #999999;
-  --off-white: #E8E0D0;
-  --panel: rgba(24, 36, 54, 0.92);
+  --off-white: #E8E0D0;                 /* Putih gading hangat agar mata tidak lelah */
+  --panel: rgba(24, 36, 54, 0.92);      /* Warna semi transparan untuk kartu backend */
   --panel-strong: rgba(7, 14, 25, 0.9);
-  --border-soft: rgba(51, 255, 0, 0.18);
+  --border-soft: rgba(51, 255, 0, 0.18);/* Border hijau tipis menyala */
   --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.24);
+  
+  /* Menerapkan font dasar dan setelan teks global */
   font-family: var(--font-cassette);
   font-size: 18px;
   line-height: 1.6;
   letter-spacing: 0.02em;
   color: var(--off-white);
+  /* Background gradasi melingkar dari atas memberi efek pendaran cahaya redup */
   background: radial-gradient(circle at top, rgba(51, 255, 0, 0.08), transparent 28%),
-    linear-gradient(180deg, #111924 0%, #0c111a 100%);
+              linear-gradient(180deg, #111924 0%, #0c111a 100%);
   color-scheme: dark;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Reset Box Model agar perhitungan padding & border tidak merusak lebar elemen */
 * {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* Efek scroll halus saat klik link internal (#) */
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--deep-navy-cassette);
-  overflow-x: hidden;
+  overflow-x: hidden; /* Mencegah web jebol ke kanan (horizontal scroll) */
 }
 
+/* EFEK VISUAL ADVANCED: Efek Garis Scanline Monitor Jadul (CRT) 
+   Menggunakan pseudo-element ::before yang melayang statis di atas layar
+*/
 body::before {
   content: '';
-  pointer-events: none;
+  pointer-events: none; /* Supaya klik user menembus lapisan ini (tidak nge-block tombol) */
   position: fixed;
   inset: 0;
+  /* Membuat garis-garis hitam transparan horizontal berulang setiap 4px */
   background-image: repeating-linear-gradient(
     0deg,
     transparent,
@@ -56,6 +67,7 @@ body::before {
   opacity: 0.14;
 }
 
+/* Memberi efek pendaran cahaya (Ambient Glow) samar di bagian atas layar */
 body::after {
   content: '';
   pointer-events: none;
@@ -68,20 +80,16 @@ body::after {
   min-height: 100vh;
 }
 
-h1,
-h2,
-p,
-button,
-a,
-span {
+/* Reset margin default tag bawaan browser supaya layout konsisten */
+h1, h2, p, button, a, span {
   margin: 0;
 }
 
-h1,
-h2 {
+h1, h2 {
   color: var(--crt-green-cassette);
 }
 
+/* Clamp membuat ukuran font otomatis membesar/mengecil mengikuti ukuran layar */
 h1 {
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 0.96;
@@ -91,68 +99,104 @@ h2 {
   font-size: clamp(1.5rem, 2.25vw, 2rem);
 }
 
-p,
-span,
-button,
-a {
+p, span, button, a {
   color: var(--off-white);
 }
 
 a {
-  text-decoration: none;
-}
-/* Pastikan kontainer utama membagi ruang dengan seimbang */
-.header.hero-panel {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* Membagi jajaran kiri dan kanan sama rata */
-  gap: 2rem;
-  align-items: center; /* Membuat kartu kanan sejajar vertikal dengan teks kiri */
+  text-decoration: none; /* Menghilangkan garis bawah pada link */
 }
 
-/* Perbaikan pada Kartu Status (Kanan) */
+/* ==========================================================================
+   2. HERO LAYOUT & BUG FIXES (Solusi Masalah Kartu Terpotong)
+   ========================================================================== */
+
+/* Kontainer Hero Utama: Membagi area teks kiri dan area kartu kanan.
+   Kita ubah target selektornya menjadi '.hero-panel' murni (bukan gabungan ganda)
+*/
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Membagi space kiri & kanan masing-masing 50% */
+  gap: 2rem;                       /* Jarak aman antar kolom teks dan kolom kartu */
+  align-items: center;             /* Menjaga tinggi konten kiri dan kanan sejajar di tengah */
+  padding: 4rem 2rem;              /* Memberi ruang bernapas di atas/bawah panel */
+}
+
+/* PERBAIKAN UTAMA: Box Kartu Status Live 
+   Menggunakan Flexbox kolom untuk mendistribusikan isi konten secara presisi.
+*/
 .hero-card {
-  background-color: #0d151d; /* Sesuaikan dengan warna gelap webmu */
-  border: 1px solid #1f2e3d;
+  background-color: #0c1520;       /* Warna dasar kartu sedikit lebih gelap dari body web */
+  border: 1px solid #1f3147;       /* Border biru gelap tipis agar berdimensi */
   border-radius: 12px;
   padding: 1.5rem;
   
-  /* Gunakan Flexbox vertikal agar konten di dalamnya menyebar rapi */
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem; 
+  flex-direction: column;          /* Menyusun isi dari atas ke bawah */
+  gap: 1.5rem;                     /* Memberi jeda seragam antar komponen di dalam kartu */
   
-  /* JANGAN gunakan height/max-height yang terlalu kecil/kaku */
+  /* FIX BUG VISUAL: Jangan dikunci dengan height statis. 
+     Biarkan 'auto' agar membesar jika teks meluber, tapi beri batas bawah minimal */
   height: auto; 
-  min-height: 350px; /* Atur batas minimum agar proporsional */
+  min-height: 360px;               
   box-sizing: border-box;
+  box-shadow: var(--shadow-soft);
 }
 
-/* Merapikan susunan teks di bagian atas kartu */
+/* Mengatur teks bagian atas kartu status */
 .hero-card-header {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-/* Merapikan grid Uptime & Deploys */
+.hero-card-header span {
+  color: var(--static-grey);       /* Warna teks judul kecil dibuat agak redup */
+  text-transform: uppercase;       /* Mengubah otomatis jadi huruf kapital */
+  font-size: 0.9rem;
+}
+
+.hero-card-header strong {
+  font-size: 1.6rem;
+  color: var(--off-white);
+  font-weight: normal;             /* Mengikuti estetika font pixel */
+}
+
+/* Mengatur susunan Grid angka Uptime dan Deploys (2 kolom horizontal) */
 .hero-card-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-/* Merapikan list Web dev, Performance, Content updates di bagian bawah kartu */
+.hero-card-grid p {
+  color: var(--static-grey);
+  font-size: 0.9rem;
+}
+
+.hero-card-grid strong {
+  font-size: 1.8rem;
+  color: var(--crt-green-cassette); /* Angka persentase dikasih warna hijau menyala */
+}
+
+/* Merapikan list Web dev, Performance, Content updates di bagian bawah kartu.
+   Trik 'margin-top: auto' memaksa bagian ini menempel rapi di dasar kartu.
+*/
 .hero-card-list {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-top: auto; /* Memaksa list ini berada di bagian paling bawah kartu dengan rapi */
+  margin-top: auto;                /* Dorong komponen ini ke posisi paling bawah kartu */
+  border-top: 1px dashed rgba(255, 255, 255, 0.1); /* Garis batas putus-putus retro */
+  padding-top: 1rem;
 }
 
-/* Opsional: Berikan sedikit penanda/bullet pada list agar teksnya tidak polosan */
+/* PSUEDO-ELEMENT BONUS: Membuat tanda panah orange (▶) secara otomatis 
+   di depan setiap tulisan menu tanpa harus ngetik manual di file HTML/JSX.
+*/
 .hero-card-list span::before {
   content: "▶ ";
-  color: #ff9f1c; /* Warna orange/kuning sesuai tanda panah kecil di screenshotmu */
+  color: var(--phosphor-amber-cassette); /* Menggunakan warna Amber/Oranye retro */
   font-size: 0.8rem;
-  margin-right: 0.5rem;
+  margin-right: 0.5rem;            /* Jarak antara panah dan teks */
 }
