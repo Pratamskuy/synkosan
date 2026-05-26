@@ -163,7 +163,21 @@
 }
 
 .hero-preview {
+  position: relative;
   display: grid;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.hero-preview .hero-shapegrid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-preview .hero-card {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-card {

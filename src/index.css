@@ -4,7 +4,7 @@
    1. VARIABLES & GLOBAL STYLES (Pengaturan Palet Warna Retro & Tipografi)
    ========================================================================== */
 :root {
-  --crt-green-cassette: #33FF00;       /* Hijau Neon ala Monitor CRT */
+  --crt-green-cassette: #33ff00;       /* Hijau Neon ala Monitor CRT */
   --phosphor-amber-cassette: #FFB000;   /* Amber/Oranye Retro */
   --charcoal-cassette: #333333;         /* Abu-abu Arang */
   --deep-navy-cassette: #1B2838;       /* Biru Gelap Latar Belakang (Tema Steam/Tech) */
@@ -12,10 +12,10 @@
   --font-cassette: 'VT323', monospace;  /* Font Pixel / Terminal */
   --static-grey: #999999;
   --off-white: #E8E0D0;                 /* Putih gading hangat agar mata tidak lelah */
-  --panel: rgba(24, 36, 54, 0.92);      /* Warna semi transparan untuk kartu backend */
-  --panel-strong: rgba(7, 14, 25, 0.9);
-  --border-soft: rgba(51, 255, 0, 0.18);/* Border hijau tipis menyala */
-  --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.24);
+  --panel: #182436eb;      /* Warna semi transparan untuk kartu backend */
+  --panel-strong: #070e19e6;
+  --border-soft: #33ff002e;/* Border hijau tipis menyala */
+  --shadow-soft: 0 22px 60px #0000003d;
   
   /* Menerapkan font dasar dan setelan teks global */
   font-family: var(--font-cassette);
@@ -46,6 +46,8 @@ body {
   min-height: 100vh;
   background: var(--deep-navy-cassette);
   overflow-x: hidden; /* Mencegah web jebol ke kanan (horizontal scroll) */
+  overflow-y: auto; /* Mencegah scroll vertikal agar tetap di satu layar */
+  scroll-behavior: auto;
 }
 
 /* EFEK VISUAL ADVANCED: Efek Garis Scanline Monitor Jadul (CRT) 

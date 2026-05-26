@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-
+import PixelBlast from './component/PixelBlast'
+import ShapeGrid from './component/ShapeGrid'
+import { div } from 'three/tsl'
 // 1. Array untuk animasi boot komputer jadul
 const bootLines = [
   'SYNKOSAN BOOT SEQUENCE',
@@ -51,10 +53,30 @@ function App() {
   return (
     // `.app-shell`: Pembungkus utama seluruh aplikasi
     <div className="app-shell">
-      
       {/* 3. LAYAR BOOT SCREEN */}
       <div className={`boot-screen ${bootVisible ? '' : 'boot-screen-hidden'}`}>
+        
         <div className="boot-status">
+          <PixelBlast
+              variant="circle"
+              pixelSize={6}
+              color="#33ff00"
+              patternScale={3}
+              patternDensity={1.2}
+              pixelSizeJitter={0.5}
+              enableRipples
+              rippleSpeed={0.4}
+              rippleThickness={0.12}
+              rippleIntensityScale={1.5}
+              liquid
+              liquidStrength={0.12}
+              liquidRadius={1.2}
+              liquidWobbleSpeed={5}
+              speed={0.6}
+              edgeFade={0.25}
+              transparent
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+            />
           <span className="boot-brand">SYNKOSAN</span>
           <div className="boot-messages">
             {bootLines.slice(0, lineCount).map((line, index) => (
@@ -64,13 +86,11 @@ function App() {
           </div>
         </div>
       </div>
-
       {/* 4. KONTEN UTAMA WEBSITE */}
       <main className="page-grid">
-        
+
         {/* HERO SECTION */}
         <header className="hero-panel">
-          
           {/* SISI KIRI HERO: Teks Utama & Tombol Aksi */}
           <div className="hero-copy">
             <span className="eyebrow">synkosan at your service</span>
@@ -96,7 +116,6 @@ function App() {
           {/* SISI KANAN HERO: Kartu Status Live */}
           <div className="hero-preview">
             <div className="hero-card">
-              
               {/* Bagian Atas Kartu: Status Utama */}
               <div className="hero-card-header">
                 <span>Live status</span>
